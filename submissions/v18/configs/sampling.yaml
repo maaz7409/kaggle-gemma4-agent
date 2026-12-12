@@ -1,0 +1,7 @@
+temperature: 0.2
+top_p: 0.95
+max_output_tokens: 8192
+thinking_config:
+  # 4096 was rarely reached on the scorer but a full thought costs ~2 of the 8 minutes.
+  thinking_budget: 1024
+  include_thoughts: true

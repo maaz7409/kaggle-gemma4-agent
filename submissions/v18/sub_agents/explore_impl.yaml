@@ -1,0 +1,9 @@
+name: explore_impl
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Code searcher (impl).
+instruction: !include ../prompts/explore_impl.md
+output_key: explore_impl
+tools:
+  - run_command
+  - read_file
+generate_content_config: !include ../configs/explore_sampling.yaml

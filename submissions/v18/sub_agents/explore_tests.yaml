@@ -1,0 +1,9 @@
+name: explore_tests
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Code searcher (tests).
+instruction: !include ../prompts/explore_tests.md
+output_key: explore_tests
+tools:
+  - run_command
+  - read_file
+generate_content_config: !include ../configs/explore_sampling.yaml

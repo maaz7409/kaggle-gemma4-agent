@@ -1,0 +1,8 @@
+name: explore
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Answers one focused question about the code in /workspace by searching and reading it, without changing anything. Returns the relevant file paths and line numbers with the exact code copied from the files. Put the full question in request, naming the identifiers, messages and paths to look for.
+instruction: !include ../prompts/explore.md
+tools:
+  - run_command
+  - read_file
+generate_content_config: !include ../configs/explore_sampling.yaml

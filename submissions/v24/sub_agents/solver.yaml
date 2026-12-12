@@ -1,0 +1,12 @@
+name: solver
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Resolves the repository issue end to end. It reads the code, edits the source files and calls submit_patch itself, then replies with a one-line summary. Takes a short request.
+instruction: !include ../prompts/solver.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include ../configs/solver_sampling.yaml

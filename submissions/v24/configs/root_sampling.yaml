@@ -1,0 +1,7 @@
+temperature: 0.2
+top_p: 0.95
+max_output_tokens: 1024
+# The root only calls the solver and submit_patch; thinking would only add time.
+thinking_config:
+  thinking_budget: 0
+  include_thoughts: false

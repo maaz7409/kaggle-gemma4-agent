@@ -1,0 +1,63 @@
+# Repositories mined for out-of-distribution proxy tasks (tools/ood_mine.py).
+# One owner/name per line; everything after '#' is a comment.
+#
+# Wanted look: Google / DeepMind code exported with Copybara (commit message =
+# changelist description, "PiperOrigin-RevId:" trailer), pure Python, mostly
+# synchronous, unittest / absltest, ideally <name>_test.py beside the module.
+# "kept N" = candidates from the 2026-11-10 run with --since 2025-02-01.
+# Nothing below was installed or run; the dependency notes come from reading
+# file lists and packaging files.
+
+# --- starter list ---------------------------------------------------------
+google/langextract            # kept 29; GitHub-native (no RevId), tests/ directory with *_test.py
+google/secops-wrapper         # kept 11; GitHub-native, tests/ directory with test_*.py; terse "chore:" messages
+google/langfun                # kept 53; Copybara, tests beside source
+google/pyglove                # kept 12; Copybara, tests beside source
+google/mobly                  # kept 25; GitHub-native, device code, tests/ directory; mobly/base_test.py and
+                              #   mobly/test_runner.py are source but scorer-protected by name
+google/etils                  # kept 4; Copybara, tests beside source
+abseil/abseil-py              # kept 5; Copybara, */tests/ directories; absl/testing/*.py is scorer-protected
+google/capirca                # kept 29; Copybara, tests/ directory
+google/vizier                 # kept 9; Copybara, tests beside source; parts import JAX / TF
+google-deepmind/concordia     # kept 36; Copybara, tests beside source
+google-deepmind/treescope     # kept 10; GitHub-native, tests/ directory
+google/textfsm                # kept 0
+google/python-fire            # kept 0 (no commits after 2025-08)
+google/ml_collections         # kept 2; Copybara, */tests/ directories
+google/gin-config             # kept 0
+
+# --- added: Copybara export, pure Python, synchronous, tests beside source --
+google-research/weatherbenchX # kept 46; created 2025-01; xarray / numpy, apache-beam for the pipeline modules
+google/xarray-beam            # kept 15; needs apache-beam (DirectRunner in tests)
+google/fiddle                 # kept 5; configuration library, absltest
+google/differential-privacy   # kept 13, all in python/dp_accounting; the package root is that folder, not the repo root
+google-research/weatherbench2 # kept 4; xarray / numpy; scripts/ with absl flags
+google-research/connectomics  # kept 3; numpy for connectomics/common and volume; connectomics/jax needs JAX
+google-deepmind/mishax        # kept 1; created 2024-07
+
+# --- added, but NOT tests-beside-source (filter on meta.tests_beside_source) --
+GoogleCloudPlatform/PerfKitBenchmarker  # kept 137; Copybara, absl flags everywhere, tests/ directory; sample it down
+google/earthengine-api        # kept 13; Copybara, python/ee with python/ee/tests/*_test.py; package root is python/
+google/openhtf                # kept 20; hardware test framework, test/ directory; openhtf/output/proto needs
+                              #   generated *_pb2; openhtf/core/test_*.py are source but scorer-protected by name
+
+# --- looked at and left out (cloned and mined on 2026-11-10, then dropped) ---
+# google-deepmind/onetwo        asyncio execution framework (would keep about 53)
+# google/grain                  generated protobuf + compiled wheel needed to import (about 48)
+# google-deepmind/alphagenome   created 2025-06, tests beside source, but alphagenome.data imports *_pb2
+#                               that only the hatch build hook generates (about 13)
+# google-deepmind/android_env   device / adb code, tests beside source, but needs generated *_pb2 (about 13)
+# google-deepmind/xmanager      asyncio + cloud SDK dependencies (about 12)
+# google-research/perch-hoplite tests/ directories, optional TF / JAX models (about 5)
+# neuralgcm/coordax             JAX (about 4)
+# google/paranoid_crypto        generated protobuf, gmpy2 (about 3)
+# Google-Health/medgemma        serving containers under python/, no installable root (about 3)
+# google-research/android_world emulator + generated protobuf (about 3)
+# google/betocq                 every *_test.py is a Mobly device test, not a unit test
+# google/meridian, google/orbax, google-deepmind/torax, google-ai-edge/ai-edge-quantizer
+#                               TensorFlow / JAX numerics (not mined)
+# kept 0 or 1: google/glazier, google/pyink, google/emboss, google/mediapy, google/lmeval, google/seqio,
+#   google/airio, google/Xee, google/xarray-tensorstore, google/weather-tools, google-research/arco-era5,
+#   google-research/dataclass_array, google-research/visu3d, google-deepmind/dm_env_rpc, tensorflow/docs,
+#   GoogleCloudPlatform/EZ-WSI-DICOMweb, Google-Health/path-foundation, Google-Health/cxr-foundation
+# no commits since 2025-02: PAIR-code/lit, google/pycnite, google/space, google-research/python-graphs

@@ -1,0 +1,7 @@
+name: explore
+agent_class: ParallelAgent
+description: Runs three code searchers at the same time on the repository in /workspace, without changing anything. One finds the code that implements the behaviour, one finds every other place that must change with it, one finds the tests that cover it. Their reports are added to your instructions under "What explore found". Put the identifiers, messages, options and paths from the issue in request.
+sub_agents:
+  - config_path: explore_impl.yaml
+  - config_path: explore_related.yaml
+  - config_path: explore_tests.yaml

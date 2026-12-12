@@ -1,0 +1,6 @@
+name: save_notes
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Saves your working notes so they stay visible in your instructions under "Your notes" after older messages are condensed. Each call replaces the previous notes, so pass the complete notes every time. Put them in request.
+instruction: !include ../prompts/save_notes.md
+output_key: notes
+generate_content_config: !include ../configs/notes_sampling.yaml

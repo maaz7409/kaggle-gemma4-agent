@@ -1,0 +1,8 @@
+temperature: 0.2
+top_p: 0.95
+# The explorer runs without history compaction, so its whole conversation must stay well under the
+# 32,768-token window: six tool results plus this output cap.
+max_output_tokens: 4096
+thinking_config:
+  thinking_budget: 1024
+  include_thoughts: true

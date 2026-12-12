@@ -1,0 +1,9 @@
+name: explore_related
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Code searcher (related).
+instruction: !include ../prompts/explore_related.md
+output_key: explore_related
+tools:
+  - run_command
+  - read_file
+generate_content_config: !include ../configs/explore_sampling.yaml

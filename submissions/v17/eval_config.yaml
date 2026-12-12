@@ -1,0 +1,7 @@
+# Scorer runs tasks one at a time; the whole run must finish inside 12 h or it errors.
+# The explore calls run concurrently, so their searches add tool calls but little wall time.
+evaluation:
+  timeout_seconds: 60  # per-command cap; hidden-test verification keeps its own 300 s
+  max_tool_calls: 40
+  max_time_minutes: 8
+  max_turns: 100

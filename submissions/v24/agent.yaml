@@ -1,0 +1,11 @@
+name: swe_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Hands the repository issue to the solver, then submits the patch.
+instruction: !include prompts/root.md
+tools:
+  - get_status
+  - submit_patch
+  - agent_tool:
+      config_path: sub_agents/solver.yaml
+      skip_summarization: false
+generate_content_config: !include configs/root_sampling.yaml

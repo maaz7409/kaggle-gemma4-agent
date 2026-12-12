@@ -1,0 +1,9 @@
+temperature: 0.2
+top_p: 0.95
+# The solver runs in the AgentTool's own session, which has no history compaction, so its whole
+# conversation stays in the prompt. vLLM needs prompt + max_output_tokens <= 32,768, so a smaller
+# output cap leaves more room for the conversation (about 28.6k tokens).
+max_output_tokens: 4096
+thinking_config:
+  thinking_budget: 1024
+  include_thoughts: true
